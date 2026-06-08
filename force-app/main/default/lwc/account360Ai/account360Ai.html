@@ -1,0 +1,158 @@
+<template>
+    <div class={rootClass}>
+
+        <!-- ── Header ─────────────────────────────────────────── -->
+        <div class="a360-header">
+            <div class="a360-header-meta">
+                <span class="a360-label">Account 360</span>
+                <template lwc:if={account}>
+                    <span class="a360-account-name">{account.Name}</span>
+                    <span class="a360-account-industry">{account.Industry}</span>
+                </template>
+            </div>
+            <button class="a360-btn" onclick={handleGenerateAI} disabled={aiLoading}>
+                <template lwc:if={aiLoading}>
+                    <span class="a360-btn-spinner"></span>
+                    <span>Analyse…</span>
+                </template>
+                <template lwc:else>
+                    <span class="a360-btn-icon">✦</span>
+                    <span>Générer les actions IA</span>
+                </template>
+            </button>
+        </div>
+
+        <!-- ── GraphQL error ───────────────────────────────────── -->
+        <template lwc:if={graphqlError}>
+            <div class="a360-alert a360-alert--error">{graphqlError}</div>
+        </template>
+
+        <template lwc:if={account}>
+
+            <!-- ── KPI row ─────────────────────────────────────── -->
+            <div class="a360-kpis">
+                <div class="a360-kpi">
+                    <span class="a360-kpi-value">{pipelineValue}</span>
+                    <span class="a360-kpi-label">Pipeline ouvert</span>
+                </div>
+                <div class="a360-kpi">
+                    <span class="a360-kpi-value">{openOppCount}</span>
+                    <span class="a360-kpi-label">Opportunités</span>
+                </div>
+                <div class="a360-kpi">
+                    <span class="a360-kpi-value">{openCaseCount}</span>
+                    <span class="a360-kpi-label">Cases ouverts</span>
+                </div>
+                <div class="a360-kpi">
+                    <span class="a360-kpi-value">{contactCount}</span>
+                    <span class="a360-kpi-label">Contacts</span>
+                </div>
+            </div>
+
+            <!-- ── AI error ────────────────────────────────────── -->
+            <template lwc:if={aiError}>
+                <div class="a360-alert a360-alert--error">{aiError}</div>
+            </template>
+
+            <!-- ── AI panel ────────────────────────────────────── -->
+            <template lwc:if={hasAiResult}>
+                <div class="a360-panel">
+
+                    <!-- Health score hero -->
+                    <div class="a360-health-hero">
+                        <div class="a360-health-ring">
+                            <span class="a360-health-icon">{healthIcon}</span>
+                        </div>
+                        <div class="a360-health-meta">
+                            <span class="a360-health-label">Score de santé</span>
+                            <span class="a360-health-value">{healthScore}</span>
+                        </div>
+                        <span class="a360-panel-source">Analyse Agentforce</span>
+                    </div>
+
+                    <!-- Divider -->
+                    <div class="a360-divider"></div>
+
+                    <!-- Summary -->
+                    <template lwc:if={summary}>
+                        <p class="a360-summary">{summary}</p>
+                    </template>
+
+                    <!-- NBA list -->
+                    <template lwc:if={nextBestActions.length}>
+                        <ul class="a360-nba-list">
+                            <template for:each={nextBestActions} for:item="nba">
+                                <li key={nba.id} class="a360-nba-item">
+                                    <div class="a360-nba-accent"></div>
+                                    <div class="a360-nba-body">
+                                        <span class="a360-nba-action">{nba.action}</span>
+                                        <span class="a360-nba-rationale">{nba.rationale}</span>
+                                    </div>
+                                    <span class="a360-nba-priority">{nba.priority}</span>
+                                </li>
+                            </template>
+                        </ul>
+                    </template>
+                </div>
+            </template>
+
+            <!-- ── Related data ────────────────────────────────── -->
+            <div class="a360-columns">
+                <section class="a360-col">
+                    <h3 class="a360-col-title">Opportunités ouvertes</h3>
+                    <template lwc:if={hasOpps}>
+                        <template for:each={opportunities} for:item="opp">
+                            <div key={opp.Id} class="a360-row">
+                                <div class="a360-row-main">
+                                    <span class="a360-row-title">{opp.Name}</span>
+                                    <span class="a360-row-sub">{opp.Stage} · {opp.CloseDate}</span>
+                                </div>
+                                <span class="a360-row-amount">{opp.Amount}</span>
+                            </div>
+                        </template>
+                    </template>
+                    <template lwc:else>
+                        <span class="a360-empty">Aucune opportunité ouverte.</span>
+                    </template>
+                </section>
+
+                <section class="a360-col">
+                    <h3 class="a360-col-title">Cases ouverts</h3>
+                    <template lwc:if={hasCases}>
+                        <template for:each={cases} for:item="cs">
+                            <div key={cs.Id} class="a360-row">
+                                <div class="a360-row-main">
+                                    <span class="a360-row-title">{cs.Subject}</span>
+                                    <span class="a360-row-sub">#{cs.CaseNumber} · {cs.Status}</span>
+                                </div>
+                                <span class="a360-row-tag">{cs.Priority}</span>
+                            </div>
+                        </template>
+                    </template>
+                    <template lwc:else>
+                        <span class="a360-empty">Aucun case ouvert.</span>
+                    </template>
+                </section>
+
+                <section class="a360-col">
+                    <h3 class="a360-col-title">Contacts</h3>
+                    <template lwc:if={hasContacts}>
+                        <template for:each={contacts} for:item="ct">
+                            <div key={ct.Id} class="a360-row">
+                                <div class="a360-row-main">
+                                    <span class="a360-row-title">{ct.Name}</span>
+                                    <span class="a360-row-sub">{ct.Title}</span>
+                                </div>
+                                <span class="a360-row-sub a360-row-email">{ct.Email}</span>
+                            </div>
+                        </template>
+                    </template>
+                    <template lwc:else>
+                        <span class="a360-empty">Aucun contact.</span>
+                    </template>
+                </section>
+            </div>
+
+        </template>
+    </div>
+</template>

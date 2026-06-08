@@ -1,0 +1,526 @@
+/* ─────────────────────────────────────────────────────────────
+   Account 360 AI — Apple Precision Design
+   Health score drives the entire color system dynamically.
+   ───────────────────────────────────────────────────────────── */
+
+:host {
+    /* Base tokens */
+    --c-bg:           #FFFFFF;
+    --c-surface:      #F2F2F7;
+    --c-border:       rgba(60, 60, 67, 0.13);
+    --c-text:         #1C1C1E;
+    --c-text-2:       #3C3C43;
+    --c-text-3:       #8E8E93;
+    --c-text-4:       #AEAEB2;
+
+    /* Health — neutral default (no AI result yet) */
+    --c-h:            #636366;
+    --c-h-soft:       rgba(99, 99, 102, 0.08);
+    --c-h-glow:       rgba(99, 99, 102, 0.0);
+
+    --radius:         14px;
+    --radius-sm:      10px;
+    --shadow-sm:      0 1px 2px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04);
+    --shadow-md:      0 2px 8px rgba(0,0,0,0.07), 0 8px 24px rgba(0,0,0,0.05);
+}
+
+/* ── Health variants — set on root, cascade everywhere ──────── */
+
+.a360--risk {
+    --c-h:            #FF3B30;
+    --c-h-soft:       rgba(255, 59, 48, 0.07);
+    --c-h-glow:       rgba(255, 59, 48, 0.22);
+}
+
+.a360--healthy {
+    --c-h:            #0A84FF;
+    --c-h-soft:       rgba(10, 132, 255, 0.07);
+    --c-h-glow:       rgba(10, 132, 255, 0.18);
+}
+
+.a360--growth {
+    --c-h:            #30D158;
+    --c-h-soft:       rgba(48, 209, 88, 0.07);
+    --c-h-glow:       rgba(48, 209, 88, 0.18);
+}
+
+/* ── Root ───────────────────────────────────────────────────── */
+
+.a360-root {
+    font-family: -apple-system, 'Helvetica Neue', 'Salesforce Sans', sans-serif;
+    font-size: 14px;
+    color: var(--c-text);
+    background: var(--c-bg);
+    padding: 1.1rem 1.25rem 1.4rem;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+
+.a360-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.1rem;
+}
+
+.a360-header-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.a360-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--c-text-3);
+}
+
+.a360-account-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--c-text);
+    line-height: 1.2;
+}
+
+.a360-account-industry {
+    font-size: 0.78rem;
+    color: var(--c-text-3);
+    margin-top: 1px;
+}
+
+/* ── Generate button ────────────────────────────────────────── */
+
+.a360-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: var(--c-text);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 0.6rem 1.15rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    transition: opacity 0.15s, transform 0.15s;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.a360-btn:hover:not(:disabled) {
+    opacity: 0.82;
+    transform: translateY(-1px);
+}
+
+.a360-btn:active:not(:disabled) {
+    transform: translateY(0);
+    opacity: 0.7;
+}
+
+.a360-btn:disabled {
+    opacity: 0.55;
+    cursor: progress;
+}
+
+.a360-btn-icon {
+    font-size: 0.9rem;
+    opacity: 0.85;
+}
+
+.a360-btn-spinner {
+    width: 12px;
+    height: 12px;
+    border: 1.5px solid rgba(255,255,255,0.35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: a360-spin 0.65s linear infinite;
+    flex-shrink: 0;
+}
+
+@keyframes a360-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ── KPIs ───────────────────────────────────────────────────── */
+
+.a360-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+}
+
+.a360-kpi {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius);
+    padding: 0.85rem 1rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    transition: box-shadow 0.2s;
+}
+
+.a360-kpi:hover {
+    box-shadow: var(--shadow-sm);
+}
+
+.a360-kpi-value {
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: var(--c-text);
+    line-height: 1;
+}
+
+.a360-kpi-label {
+    font-size: 0.68rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--c-text-4);
+}
+
+/* ── AI Panel ───────────────────────────────────────────────── */
+
+.a360-panel {
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius);
+    background: var(--c-bg);
+    overflow: hidden;
+    margin-bottom: 1.1rem;
+    box-shadow: var(--shadow-md);
+    animation: a360-panel-in 0.35s cubic-bezier(0.34, 1.2, 0.64, 1) both;
+}
+
+@keyframes a360-panel-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Health hero ────────────────────────────────────────────── */
+
+.a360-health-hero {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1rem 1.1rem 0.9rem;
+    background: var(--c-h-soft);
+    border-bottom: 1px solid var(--c-border);
+    transition: background 0.4s ease;
+}
+
+.a360-health-ring {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2.5px solid var(--c-h);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 0 var(--c-h-glow);
+    transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.a360-health-icon {
+    font-size: 1.25rem;
+    color: var(--c-h);
+    transition: color 0.4s ease;
+    line-height: 1;
+}
+
+.a360-health-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+}
+
+.a360-health-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--c-text-3);
+}
+
+.a360-health-value {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--c-h);
+    transition: color 0.4s ease;
+}
+
+.a360-panel-source {
+    font-size: 0.68rem;
+    font-weight: 500;
+    color: var(--c-text-4);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    align-self: flex-start;
+    padding-top: 2px;
+}
+
+/* ── AT RISK : glossy red hero ───────────────────────────────── */
+.a360--risk .a360-health-hero {
+    background:
+        linear-gradient(180deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 55%),
+        linear-gradient(145deg, #FF5A50 0%, #FF3B30 45%, #C0281F 100%);
+    border-bottom: 1px solid rgba(0,0,0,0.12);
+}
+.a360--risk .a360-health-ring {
+    border-color: rgba(255,255,255,0.80);
+    animation: a360-pulse-risk 2.2s ease-in-out infinite;
+}
+.a360--risk .a360-health-icon  { color: #fff; }
+.a360--risk .a360-health-label { color: rgba(255,255,255,0.72); }
+.a360--risk .a360-health-value { color: #fff; }
+.a360--risk .a360-panel-source { color: rgba(255,255,255,0.55); }
+
+@keyframes a360-pulse-risk {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.45); }
+    50%       { box-shadow: 0 0 0 9px rgba(255,255,255,0); }
+}
+
+/* ── GROWTH : glossy green hero ──────────────────────────────── */
+.a360--growth .a360-health-hero {
+    background:
+        linear-gradient(180deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 55%),
+        linear-gradient(145deg, #4CD964 0%, #30D158 45%, #1AAF40 100%);
+    border-bottom: 1px solid rgba(0,0,0,0.10);
+}
+.a360--growth .a360-health-ring {
+    border-color: rgba(255,255,255,0.80);
+    animation: a360-pulse-growth 3s ease-in-out infinite;
+}
+.a360--growth .a360-health-icon  { color: #fff; }
+.a360--growth .a360-health-label { color: rgba(255,255,255,0.72); }
+.a360--growth .a360-health-value { color: #fff; }
+.a360--growth .a360-panel-source { color: rgba(255,255,255,0.55); }
+
+@keyframes a360-pulse-growth {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.40); }
+    50%       { box-shadow: 0 0 0 8px rgba(255,255,255,0); }
+}
+
+/* ── HEALTHY : glossy blue hero ──────────────────────────────── */
+.a360--healthy .a360-health-hero {
+    background:
+        linear-gradient(180deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 55%),
+        linear-gradient(145deg, #3395FF 0%, #0A84FF 45%, #0064D4 100%);
+    border-bottom: 1px solid rgba(0,0,0,0.10);
+}
+.a360--healthy .a360-health-ring { border-color: rgba(255,255,255,0.80); }
+.a360--healthy .a360-health-icon  { color: #fff; }
+.a360--healthy .a360-health-label { color: rgba(255,255,255,0.72); }
+.a360--healthy .a360-health-value { color: #fff; }
+.a360--healthy .a360-panel-source { color: rgba(255,255,255,0.55); }
+
+/* ── Divider ─────────────────────────────────────────────────── */
+
+.a360-divider {
+    height: 1px;
+    background: var(--c-border);
+    display: none; /* already have border on hero */
+}
+
+/* ── Summary ─────────────────────────────────────────────────── */
+
+.a360-summary {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--c-text-2);
+    margin: 0;
+    padding: 0.9rem 1.1rem 0.75rem;
+    border-bottom: 1px solid var(--c-border);
+}
+
+/* ── NBA list ────────────────────────────────────────────────── */
+
+.a360-nba-list {
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem 0.75rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.a360-nba-item {
+    display: flex;
+    align-items: stretch;
+    gap: 0.7rem;
+    background: var(--c-bg);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius-sm);
+    padding: 0.7rem 0.85rem 0.7rem 0;
+    overflow: hidden;
+    transition: box-shadow 0.15s, transform 0.15s;
+}
+
+.a360-nba-item:hover {
+    box-shadow: var(--shadow-sm);
+    transform: translateX(2px);
+}
+
+.a360-nba-accent {
+    width: 3px;
+    flex-shrink: 0;
+    background: var(--c-h);
+    border-radius: 0 2px 2px 0;
+    transition: background 0.4s ease;
+    margin-right: 0.15rem;
+}
+
+.a360-nba-body {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1;
+    min-width: 0;
+}
+
+.a360-nba-action {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--c-text);
+    line-height: 1.3;
+}
+
+.a360-nba-rationale {
+    font-size: 0.77rem;
+    color: var(--c-text-3);
+    line-height: 1.45;
+}
+
+.a360-nba-priority {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--c-text-4);
+    align-self: center;
+    flex-shrink: 0;
+    padding-right: 0.1rem;
+}
+
+/* ── Related columns ─────────────────────────────────────────── */
+
+.a360-columns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.a360-col-title {
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--c-text-3);
+    margin: 0 0 0.55rem;
+}
+
+.a360-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--c-border);
+}
+
+.a360-row:last-child { border-bottom: none; }
+
+.a360-row-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.a360-row-title {
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--c-text);
+}
+
+.a360-row-sub {
+    font-size: 0.73rem;
+    color: var(--c-text-3);
+}
+
+.a360-row-email {
+    max-width: 120px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.a360-row-amount {
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    color: var(--c-text);
+}
+
+.a360-row-tag {
+    font-size: 0.67rem;
+    font-weight: 600;
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: 6px;
+    padding: 2px 7px;
+    white-space: nowrap;
+    color: var(--c-text-2);
+}
+
+.a360-empty {
+    font-size: 0.79rem;
+    color: var(--c-text-4);
+    font-style: italic;
+}
+
+/* ── Alerts ──────────────────────────────────────────────────── */
+
+.a360-alert {
+    font-size: 0.83rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: var(--radius-sm);
+    margin-bottom: 0.9rem;
+    background: var(--c-surface);
+    color: var(--c-text-3);
+}
+
+.a360-alert--error {
+    background: rgba(255, 59, 48, 0.07);
+    color: #FF3B30;
+    border: 1px solid rgba(255, 59, 48, 0.18);
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+
+@media (max-width: 960px) {
+    .a360-kpis    { grid-template-columns: repeat(2, 1fr); }
+    .a360-columns { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+    .a360-kpis { grid-template-columns: repeat(2, 1fr); }
+    .a360-btn span:last-child { display: none; }
+}
